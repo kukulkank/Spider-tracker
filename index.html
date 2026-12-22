@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Spider-Tracker // Battleworld</title>
+
+<!-- Configuración PWA para iPhone (pantalla completa e ícono propio) -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Spider-Tracker">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0a101c">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAC60lEQVR4nO3dsWpTURzAYSviUHFRodJJMAjtkLfQpxBnH8m5j9RRHJyKhSpI0cHJF/B30uY2vTf4feshySX5cYY/9+YcXKxOHsC/PJz7AlgucZDEQRIHSRwkcZDEQRIHSRykR+Pl1dX1/VzHrRwevxqs/r74ek/XcRvLvOYvL54OVu0cJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEHacA8pS/Drw6fB6pOzjzv6XDsHSRwkcZDEQRIHSRwkcZDEQRIHaS8npOd/vo+Wh0+Oz2U95cXvXo9Wz6a89YidgyQOkjhI4iCJgyQOkjhI4iCJg7TQCen4/zH30Xiquxq+9sn7t3d7MTdk5yCJgyQOkjhI4iCJgyQOkjhI4iBtmJCOzxeaYsN9oP+Z8UR4/fj5rj54+CvYOUjiIImDJA6SOEjiIImDJA6SOEgbJqQ7PGN9OBN88+1y6zf+/PJo69dOsbtrnutXsHOQxEESB0kcJHGQxEESB0kcJHGQFvqU/djlj+3vPz16tv39mOPPHc9Hp3zuXOwcJHGQxEESB0kcJHGQxEESB0kcpL2ckI6njVPmp1Ps4wx0zM5BEgdJHCRxkMRBEgdJHCRxkMRBWuiEdMqT8j9PT+/wSm7+znM93b87dg6SOEjiIImDJA6SOEjiIImDJA7SbBPS1dX1YHV3Z9kvc445/jbmYucgiYMkDpI4SOIgiYMkDpI4SOIgzXaW/dh6uHo+PIF9mcbn0R8ez/SEvrPs2Y44SOIgiYMkDpI4SOIgiYMkDtJ8Z9lPsB7Obeean47vAx3PQGf7np1lz3bEQRIHSRwkcZDEQRIHSRwkcZAW+j+kUyzzifV9ZOcgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgHVysTua+BhbKzkESB0kcJHGQxEESB0kcJHGQxEH6C5GxUbakl66gAAAAAElFTkSuQmCC">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAC60lEQVR4nO3dsWpTURzAYSviUHFRodJJMAjtkLfQpxBnH8m5j9RRHJyKhSpI0cHJF/B30uY2vTf4feshySX5cYY/9+YcXKxOHsC/PJz7AlgucZDEQRIHSRwkcZDEQRIHSRykR+Pl1dX1/VzHrRwevxqs/r74ek/XcRvLvOYvL54OVu0cJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEHacA8pS/Drw6fB6pOzjzv6XDsHSRwkcZDEQRIHSRwkcZDEQRIHaS8npOd/vo+Wh0+Oz2U95cXvXo9Wz6a89YidgyQOkjhI4iCJgyQOkjhI4iCJg7TQCen4/zH30Xiquxq+9sn7t3d7MTdk5yCJgyQOkjhI4iCJgyQOkjhI4iBtmJCOzxeaYsN9oP+Z8UR4/fj5rj54+CvYOUjiIImDJA6SOEjiIImDJA6SOEgbJqQ7PGN9OBN88+1y6zf+/PJo69dOsbtrnutXsHOQxEESB0kcJHGQxEESB0kcJHGQFvqU/djlj+3vPz16tv39mOPPHc9Hp3zuXOwcJHGQxEESB0kcJHGQxEESB0kcpL2ckI6njVPmp1Ps4wx0zM5BEgdJHCRxkMRBEgdJHCRxkMRBWuiEdMqT8j9PT+/wSm7+znM93b87dg6SOEjiIImDJA6SOEjiIImDJA7SbBPS1dX1YHV3Z9kvc445/jbmYucgiYMkDpI4SOIgiYMkDpI4SOIgzXaW/dh6uHo+PIF9mcbn0R8ez/SEvrPs2Y44SOIgiYMkDpI4SOIgiYMkDtJ8Z9lPsB7Obeean47vAx3PQGf7np1lz3bEQRIHSRwkcZDEQRIHSRwkcZAW+j+kUyzzifV9ZOcgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgHVysTua+BhbKzkESB0kcJHGQxEESB0kcJHGQxEH6C5GxUbakl66gAAAAAElFTkSuQmCC">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #080d17;
+    --panel: #10192b;
+    --grid: #173042;
+    --red: #ff2a3c;
+    --pink: #ff6ec7;
+    --cyan: #38f2ff;
+    --green: #39ff88;
+    --yellow: #ffe45e;
+    --text: #eef6ff;
+    --muted: #7f9bb3;
+    --font-px: 'Press Start 2P', 'Courier New', monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-px);
+    overflow: hidden;
+  }
+
+  /* Scanlines retro sutiles */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0px,
+      rgba(0, 0, 0, 0) 2px,
+      rgba(0, 0, 0, 0.16) 3px
+    );
+    pointer-events: none;
+    z-index: 99;
+  }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    max-width: 540px;
+    margin: 0 auto;
+    padding: calc(env(safe-area-inset-top, 8px) + 10px) 12px calc(env(safe-area-inset-bottom, 8px) + 10px) 12px;
+    gap: 10px;
+  }
+
+  .px-box {
+    background: var(--panel);
+    border: 3px solid var(--red);
+    box-shadow:
+      0 0 0 2px #05080f,
+      0 4px 0 #7a101b,
+      inset 0 0 18px rgba(255, 42, 60, 0.12);
+  }
+
+  /* Encabezado */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .title {
+    font-size: 11px;
+    color: var(--red);
+    letter-spacing: 0.5px;
+    text-shadow: 0 0 8px rgba(255, 42, 60, 0.55);
+  }
+
+  .subtitle {
+    font-size: 7px;
+    color: var(--cyan);
+  }
+
+  .sfx-btn {
+    font-family: var(--font-px);
+    font-size: 8px;
+    padding: 8px 10px;
+    background: #18263f;
+    color: var(--green);
+    border: 2px solid var(--green);
+    cursor: pointer;
+    box-shadow: 0 3px 0 #135c31;
+    active: translateY(2px);
+  }
+
+  .sfx-btn.off {
+    color: var(--muted);
+    border-color: var(--muted);
+    box-shadow: 0 3px 0 #2e3d4c;
+  }
+
+  /* Mapa Battleworld */
+  .map-panel {
+    position: relative;
+    flex: 1;
+    min-height: 220px;
+    border: 3px solid var(--cyan);
+    background: #06101b;
+    box-shadow:
+      0 0 0 2px #05080f,
+      inset 0 0 24px rgba(56, 242, 255, 0.14);
+    overflow: hidden;
+  }
+
+  #battleworld-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    image-rendering: pixelated;
+    cursor: crosshair;
+  }
+
+  .hud-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(8, 13, 23, 0.85);
+    border: 2px solid var(--cyan);
+    padding: 5px 7px;
+    font-size: 7px;
+    color: var(--cyan);
+    pointer-events: none;
+    line-height: 1.5;
+  }
+
+  .dist-badge {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: rgba(8, 13, 23, 0.88);
+    border: 2px solid var(--pink);
+    padding: 5px 7px;
+    font-size: 7px;
+    color: var(--pink);
+    pointer-events: none;
+  }
+
+  /* Controles arcade */
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .btn {
+    font-family: var(--font-px);
+    font-size: 8px;
+    line-height: 1.4;
+    padding: 10px 8px;
+    border: 2px solid var(--cyan);
+    background: #122238;
+    color: var(--text);
+    cursor: pointer;
+    box-shadow: 0 3px 0 #0b4c57;
+    text-align: center;
+  }
+
+  .btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #0b4c57;
+  }
+
+  .btn.gps {
+    border-color: var(--green);
+    color: var(--green);
+    box-shadow: 0 3px 0 #135c31;
+  }
+
+  .btn.active-itzel {
+    border-color: var(--pink);
+    color: var(--pink);
+    box-shadow: 0 3px 0 #6e1a4c;
+  }
+
+  .btn.active-fernando {
+    border-color: var(--red);
+    color: var(--red);
+    box-shadow: 0 3px 0 #6e1019;
+  }
+
+  /* Cuenta regresiva Secret Wars */
+  .countdown-panel {
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cd-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 8px;
+    color: var(--yellow);
+  }
+
+  .cd-date {
+    font-size: 7px;
+    color: var(--muted);
+  }
+
+  .cd-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .cd-cell {
+    background: #070c15;
+    border: 2px solid #263954;
+    padding: 8px 4px;
+    text-align: center;
+  }
+
+  .cd-num {
+    font-size: 14px;
+    color: var(--text);
+    text-shadow: 0 0 8px rgba(56, 242, 255, 0.5);
+    margin-bottom: 4px;
+  }
+
+  .cd-lbl {
+    font-size: 6px;
+    color: var(--cyan);
+  }
+
+  .progress-track {
+    height: 10px;
+    background: #070c15;
+    border: 2px solid #2c415e;
+    padding: 1px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--red) 0px,
+      var(--red) 8px,
+      #ff6b78 8px,
+      #ff6b78 10px
+    );
+    transition: width 0.5s linear;
+  }
+
+  .footer-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 6px;
+    color: var(--muted);
+    padding: 0 2px;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="px-box topbar">
+    <div class="title-wrap">
+      <div class="title">SPIDER-TRACKER</div>
+      <div class="subtitle">MAPA: BATTLEWORLD // TIERRA-616</div>
+    </div>
+    <button id="sfxBtn" class="sfx-btn">SFX:ON</button>
+  </header>
+
+  <section class="map-panel">
+    <canvas id="battleworld-canvas"></canvas>
+    <div class="hud-badge" id="gpsStatus">
+      SECTOR: BW-616<br>
+      GPS: TOCA PARA ENLAZAR
+    </div>
+    <div class="dist-badge" id="distBadge">DIST: --</div>
+  </section>
+
+  <section class="controls">
+    <button id="gpsBtn" class="btn gps">GPS BATTLEWORLD</button>
+    <button id="targetBtn" class="btn active-fernando">MOVER: FERNANDO</button>
+  </section>
+
+  <section class="px-box countdown-panel">
+    <div class="cd-header">
+      <span>AVENGERS: SECRET WARS</span>
+      <span class="cd-date">17 DIC 2027</span>
+    </div>
+    <div class="cd-grid">
+      <div class="cd-cell"><div class="cd-num" id="d">000</div><div class="cd-lbl">DIAS</div></div>
+      <div class="cd-cell"><div class="cd-num" id="h">00</div><div class="cd-lbl">HRS</div></div>
+      <div class="cd-cell"><div class="cd-num" id="m">00</div><div class="cd-lbl">MIN</div></div>
+      <div class="cd-cell"><div class="cd-num" id="s">00</div><div class="cd-lbl">SEG</div></div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progFill"></div>
+    </div>
+  </section>
+
+  <div class="footer-meta">
+    <span>TOCA EL MAPA PARA MOVER SPRITE</span>
+    <span>v1.0 // PWA</span>
+  </div>
+</div>
+
+<script>
+  // --- Audio 8-bit sintetizado ---
+  let sfxOn = true;
+  let audioCtx = null;
+
+  function playBeep(freq = 660, duration = 0.08, type = 'square') {
+    if (!sfxOn) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    } catch (e) {}
+  }
+
+  const sfxBtn = document.getElementById('sfxBtn');
+  sfxBtn.addEventListener('click', () => {
+    sfxOn = !sfxOn;
+    sfxBtn.textContent = sfxOn ? 'SFX:ON' : 'SFX:OFF';
+    sfxBtn.classList.toggle('off', !sfxOn);
+    if (sfxOn) playBeep(880, 0.07);
+  });
+
+  // --- Mapa Pixeleado Battleworld ---
+  const canvas = document.getElementById('battleworld-canvas');
+  const ctx = canvas.getContext('2d');
+  const gpsStatus = document.getElementById('gpsStatus');
+  const distBadge = document.getElementById('distBadge');
+  const gpsBtn = document.getElementById('gpsBtn');
+  const targetBtn = document.getElementById('targetBtn');
+
+  let activeTarget = 'fernando'; // 'fernando' o 'itzel'
+
+  // Coordenadas normalizadas (0..1)
+  const fernando = { x: 0.34, y: 0.62, tx: 0.34, ty: 0.62 };
+  const itzel = { x: 0.66, y: 0.38, tx: 0.66, ty: 0.38 };
+  let pulse = 0;
+
+  // Sprites 8-bit (10x10)
+  const spideySprite = [
+    "..RRRRRR..",
+    ".RRRRRRRR.",
+    "RRRRRRRRRR",
+    "RKKRRRRKKR",
+    "RKWWKKWWKR",
+    "RKKWKKWKKR",
+    "RRRRKKRRRR",
+    ".RRRRRRRR.",
+    "..RRRRRR..",
+    "...RRRR..."
+  ];
+
+  const gwenSprite = [
+    "..WWWWWW..",
+    ".WWWWWWWW.",
+    "WWPPPPPPWW",
+    "WPKKWWKKPW",
+    "WPKCWWCKPW",
+    "WPKKWWKKPW",
+    "WWPPPPPPWW",
+    ".WWWWWWWW.",
+    "..WWPPWW..",
+    "...WWWW..."
+  ];
+
+  const heartSprite = [
+    ".PP..PP.",
+    "PPPPPPPP",
+    "PPPPPPPP",
+    ".PPPPPP.",
+    "..PPPP..",
+    "...PP..."
+  ];
+
+  const palette = {
+    R: '#ff2a3c',
+    K: '#090d16',
+    W: '#f4f8ff',
+    P: '#ff6ec7',
+    C: '#38f2ff'
+  };
+
+  function drawPixelSprite(grid, cx, cy, pxSize) {
+    const rows = grid.length;
+    const cols = grid[0].length;
+    const startX = Math.round(cx - (cols * pxSize) / 2);
+    const startY = Math.round(cy - (rows * pxSize) / 2);
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const ch = grid[r][c];
+        if (palette[ch]) {
+          ctx.fillStyle = palette[ch];
+          ctx.fillRect(startX + c * pxSize, startY + r * pxSize, pxSize, pxSize);
+        }
+      }
+    }
+  }
+
+  function resizeCanvas() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    canvas.width = Math.max(240, Math.floor(rect.width));
+    canvas.height = Math.max(200, Math.floor(rect.height));
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  // Zonas del mapa de Battleworld
+  const zones = [
+    { name: 'SECTOR 616', x: 0.16, y: 0.25, w: 0.28, h: 0.22 },
+    { name: 'DOOMSTADT', x: 0.62, y: 0.18, w: 0.30, h: 0.20 },
+    { name: 'ARACHNIA', x: 0.14, y: 0.65, w: 0.30, h: 0.22 },
+    { name: 'ZONA CENTRAL', x: 0.56, y: 0.62, w: 0.34, h: 0.24 }
+  ];
+
+  function renderMap() {
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    // Movimiento suave
+    fernando.x += (fernando.tx - fernando.x) * 0.14;
+    fernando.y += (fernando.ty - fernando.y) * 0.14;
+    itzel.x += (itzel.tx - itzel.x) * 0.14;
+    itzel.y += (itzel.ty - itzel.y) * 0.14;
+
+    // Fondo cuadrícula pixeleada
+    const step = 20;
+    ctx.strokeStyle = '#12283a';
+    ctx.lineWidth = 1;
+    for (let x = 0; x < w; x += step) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+    }
+    for (let y = 0; y < h; y += step) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+    }
+
+    // Bloques de territorio Battleworld
+    zones.forEach(z => {
+      const zx = Math.floor(z.x * w);
+      const zy = Math.floor(z.y * h);
+      const zw = Math.floor(z.w * w);
+      const zh = Math.floor(z.h * h);
+      ctx.fillStyle = 'rgba(23, 54, 78, 0.35)';
+      ctx.fillRect(zx, zy, zw, zh);
+      ctx.strokeStyle = 'rgba(56, 242, 255, 0.28)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(zx, zy, zw, zh);
+      ctx.fillStyle = 'rgba(127, 155, 179, 0.75)';
+      ctx.font = '7px "Press Start 2P", monospace';
+      ctx.fillText(z.name, zx + 6, zy + 14);
+    });
+
+    // Barrido sonar circular desde el centro
+    pulse = (pulse + 1.2) % Math.max(w, h);
+    ctx.strokeStyle = 'rgba(57, 255, 136, 0.18)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(w * 0.5, h * 0.5, pulse * 0.65, 0, Math.PI * 2);
+    ctx.stroke();
+
+    const fx = fernando.x * w;
+    const fy = fernando.y * h;
+    const ix = itzel.x * w;
+    const iy = itzel.y * h;
+
+    // Línea punteada de rastreo
+    ctx.save();
+    ctx.strokeStyle = '#ffe45e';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6, 6]);
+    ctx.beginPath();
+    ctx.moveTo(fx, fy);
+    ctx.lineTo(ix, iy);
+    ctx.stroke();
+    ctx.restore();
+
+    // Distancia en unidades Battleworld
+    const dist = Math.hypot(fx - ix, fy - iy);
+    const kmSim = (dist / 22).toFixed(1);
+    distBadge.textContent = dist < 58 ? 'SYNC: JUNTOS!' : `DIST: ${kmSim} KM`;
+
+    // Anillos de pulso bajo cada sprite
+    const ringR = 18 + Math.sin(Date.now() / 220) * 4;
+    ctx.strokeStyle = 'rgba(255, 42, 60, 0.7)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(fx - ringR, fy - ringR, ringR * 2, ringR * 2);
+
+    ctx.strokeStyle = 'rgba(255, 110, 199, 0.7)';
+    ctx.strokeRect(ix - ringR, iy - ringR, ringR * 2, ringR * 2);
+
+    // Sprites pixel art
+    drawPixelSprite(spideySprite, fx, fy, 3);
+    drawPixelSprite(gwenSprite, ix, iy, 3);
+
+    // Etiquetas
+    ctx.font = '8px "Press Start 2P", monospace';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#ff5a67';
+    ctx.fillText('FERNANDO', fx, fy + 28);
+    ctx.fillStyle = '#ff85d0';
+    ctx.fillText('ITZEL', ix, iy + 28);
+    ctx.textAlign = 'left';
+
+    // Corazón 8-bit parpadeante cuando están cerca
+    if (dist < 62 && Math.floor(Date.now() / 300) % 2 === 0) {
+      drawPixelSprite(heartSprite, (fx + ix) / 2, (fy + iy) / 2 - 26, 3);
+    }
+
+    requestAnimationFrame(renderMap);
+  }
+  renderMap();
+
+  // Interacción táctil en el mapa
+  function moveSpriteFromEvent(e) {
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    const nx = Math.min(0.92, Math.max(0.08, (clientX - rect.left) / rect.width));
+    const ny = Math.min(0.88, Math.max(0.12, (clientY - rect.top) / rect.height));
+    if (activeTarget === 'fernando') {
+      fernando.tx = nx; fernando.ty = ny;
+      playBeep(520, 0.06);
+    } else {
+      itzel.tx = nx; itzel.ty = ny;
+      playBeep(740, 0.06);
+    }
+  }
+
+  canvas.addEventListener('click', moveSpriteFromEvent);
+  canvas.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    moveSpriteFromEvent(e);
+  }, { passive: false });
+
+  targetBtn.addEventListener('click', () => {
+    if (activeTarget === 'fernando') {
+      activeTarget = 'itzel';
+      targetBtn.textContent = 'MOVER: ITZEL';
+      targetBtn.className = 'btn active-itzel';
+      playBeep(780, 0.07);
+    } else {
+      activeTarget = 'fernando';
+      targetBtn.textContent = 'MOVER: FERNANDO';
+      targetBtn.className = 'btn active-fernando';
+      playBeep(540, 0.07);
+    }
+  });
+
+  // --- GPS Real vinculado a Battleworld ---
+  gpsBtn.addEventListener('click', () => {
+    playBeep(620, 0.09);
+    if (!navigator.geolocation) {
+      gpsStatus.innerHTML = 'SECTOR: BW-616<br>GPS NO SOPORTADO';
+      return;
+    }
+    gpsStatus.innerHTML = 'ESCANEANDO<br>BATTLEWORLD...';
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const lat = pos.coords.latitude.toFixed(4);
+        const lon = pos.coords.longitude.toFixed(4);
+        const secCode = Math.abs(Math.floor((pos.coords.latitude * 100 + pos.coords.longitude * 100) % 999));
+        gpsStatus.innerHTML = `SECTOR: BW-${secCode}<br>${lat}, ${lon}`;
+        fernando.tx = 0.5;
+        fernando.ty = 0.5;
+        playBeep(980, 0.12);
+      },
+      () => {
+        gpsStatus.innerHTML = 'SECTOR: BW-616<br>MODO SIMULADO (ACTIVA GPS)';
+        playBeep(260, 0.14, 'sawtooth');
+      },
+      { enableHighAccuracy: true, timeout: 8000 }
+    );
+  });
+
+  // --- Cuenta Regresiva Avengers: Secret Wars (17 Dic 2027) ---
+  const targetDate = new Date('2027-12-17T00:00:00').getTime();
+  const startDate = new Date('2025-01-01T00:00:00').getTime();
+
+  function updateCountdown() {
+    const now = Date.now();
+    const diff = Math.max(0, targetDate - now);
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const mins = Math.floor((diff / (1000 * 60)) % 60);
+    const secs = Math.floor((diff / 1000) % 60);
+
+    document.getElementById('d').textContent = String(days).padStart(3, '0');
+    document.getElementById('h').textContent = String(hours).padStart(2, '0');
+    document.getElementById('m').textContent = String(mins).padStart(2, '0');
+    document.getElementById('s').textContent = String(secs).padStart(2, '0');
+
+    const pct = Math.min(100, Math.max(0, ((now - startDate) / (targetDate - startDate)) * 100));
+    document.getElementById('progFill').style.width = pct.toFixed(2) + '%';
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
